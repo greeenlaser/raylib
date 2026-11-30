@@ -1,0 +1,49 @@
+#version 2.0
+
+#references
+name_bin: "raylib"
+dir_release: "build/temp/release-"
+dir_debug: "build/temp/debug-"
+def_win: "_CRT_SECURE_NO_WARNINGS"
+def_lin: "_GLFW_X11", "_DEFAULT_SOURCE"
+
+#global
+compilerlauncher: "ccache"
+compiler: "clang"
+standard: "c17"
+binarytype: "static"
+sources:
+    "src/rcore.c",
+    "src/rshapes.c",
+    "src/rtext.c",
+    "src/rtextures.c",
+    "src/rmodels.c",
+    "src/raudio.c",
+    "src/rglfw.c"
+headers: "src", "src/external/glfw/include"
+defines: "PLATFORM_DESKTOP_GLFW", "GRAPHICS_API_OPENGL_33"
+warninglevel: "normal"
+
+#profile debug-windows
+binaryname: "${name_bin}d"
+buildtype: "debug"
+buildpath: "${dir_debug}windows"
+defines: "${def_win}"
+
+#profile release-windows
+binaryname: "${name_bin}"
+buildtype: "minsizerel"
+buildpath: "${dir_release}windows"
+defines: "${def_win}"
+
+#profile debug-linux
+binaryname: "lib${name_bin}d"
+buildtype: "debug"
+buildpath: "${dir_debug}linux"
+defines: "${def_lin}"
+
+#profile release-linux
+binaryname: "lib${name_bin}"
+buildtype: "minsizerel"
+buildpath: "${dir_release}linux"
+defines: "${def_lin}"
