@@ -35,6 +35,7 @@ rl_del_raylib_rcore_web_emscripten=[ "src/platforms/rcore_web_emscripten.c", "",
 [windows-post-build-sync]
 rl_bin_rel=[ "build/temp/release-windows/raylib.lib", "build/${version}/raylib.lib", "copy" ]
 rl_bin_deb=[ "build/temp/debug-windows/raylibd.lib", "build/${version}/raylibd.lib", "copy" ]
+rl_include=[ "src", "build/${version}/include", "copy" ]
 rl_license=[ "LICENSE", "build/${version}/LICENSE", "copy" ]
 
 [linux-sync]
@@ -67,4 +68,5 @@ rl_del_raylib_rcore_web_emscripten=[ "src/platforms/rcore_web_emscripten.c", "",
 [linux-post-build-sync]
 rl_bin_rel=[ "build/temp/release-linux/libraylib.a", "build/${version}/libraylib.a", "copy" ]
 rl_bin_deb=[ "build/temp/debug-linux/libraylibd.a", "build/${version}/libraylibd.a", "copy" ]
-rl_license=[ "LICENSE", "build/${version}/LICENSE", "copy" ]
+rl_include=[ "src", "build/${version}/include", "copy" ]
+ma_license=[ "LICENSE", "build/${version}/LICENSE", "copy" ]
